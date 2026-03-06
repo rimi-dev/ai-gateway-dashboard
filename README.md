@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Gateway Dashboard
+
+AI Gateway 관리 및 모니터링 대시보드
+
+AI Gateway 서비스의 실시간 모니터링, 모델 관리, 비용 추적, API Key 관리 등을 제공하는 웹 대시보드입니다.
+
+## Tech Stack
+
+| 구분 | 기술 |
+|------|------|
+| Framework | Next.js 15 (App Router) |
+| Language | TypeScript |
+| UI | shadcn/ui + Tailwind CSS v4 |
+| Charts | Recharts |
+| Data Fetching | SWR |
+| State | Zustand |
+| Package Manager | pnpm |
+
+## Pages
+
+| 페이지 | 경로 | 설명 |
+|--------|------|------|
+| Overview | `/dashboard` | 총 요청, 성공율, 레이턴시, 비용 카드 + 추이 차트 |
+| Model Health | `/models` | 모델별 에러율, 레이턴시, Circuit Breaker 상태 |
+| Cost Tracking | `/costs` | 팀/모델별 비용 분해, 예산 사용률 |
+| API Keys | `/api-keys` | API Key 생성, 수정, 비활성화 |
+| Usage Stats | `/usage` | 팀별 토큰 사용량, 기간별 통계 |
+| Routing Rules | `/routing` | 라우팅 규칙 관리 (condition → model) |
+| Request Logs | `/logs` | 실시간 요청 로그 테이블 |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 22+
+- pnpm
+
+### Install & Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# 의존성 설치
+pnpm install
+
+# 개발 서버 실행
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3000 에서 대시보드에 접근할 수 있습니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`.env.local` 파일을 생성하세요:
 
-## Learn More
+```
+NEXT_PUBLIC_API_URL=http://localhost:8080
+```
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `NEXT_PUBLIC_API_URL` | Yes | AI Gateway Backend API URL |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm build
+```
 
-## Deploy on Vercel
+### Docker
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+docker build -t ai-gateway-dashboard .
+docker run -p 3000:3000 -e NEXT_PUBLIC_API_URL=http://gateway:8080 ai-gateway-dashboard
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Structure
+
+```
+src/
+├── app/                    # Next.js App Router pages
+│   ├── dashboard/          # Overview 대시보드
+│   ├── models/             # Model Health
+│   ├── costs/              # Cost Tracking
+│   ├── api-keys/           # API Key 관리
+│   ├── usage/              # 사용량 통계
+│   ├── routing/            # 라우팅 규칙
+│   └── logs/               # 요청 로그
+├── components/
+│   ├── ui/                 # shadcn/ui 컴포넌트
+│   ├── layout/             # 사이드바, 헤더
+│   └── dashboard/          # 대시보드 전용 컴포넌트
+├── lib/                    # API 클라이언트, 유틸리티
+├── types/                  # TypeScript 타입 정의
+└── store/                  # Zustand 상태 관리
+```
+
+## Related
+
+- [ai-gateway](https://github.com/rimi-dev/ai-gateway) - Backend (Kotlin + Spring Boot)
+
+## License
+
+MIT
